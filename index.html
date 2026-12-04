@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calORific</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+    <img class="site-logo" src="calorific-logo.png" alt="calORific Logo">
+
+<button id="settings-button" type="button" title="Settings" aria-label="Open settings">
+   <svg viewBox="0 0 24 24"
+     width="75"
+     height="75"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="1.8"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+
+    <path d="M12 2.5
+             L14 2.5
+             L14.4 4.4
+             L16.1 5.1
+             L17.8 4
+             L20 6.2
+             L18.9 7.9
+             L19.6 9.6
+             L21.5 10
+             L21.5 14
+             L19.6 14.4
+             L18.9 16.1
+             L20 17.8
+             L17.8 20
+             L16.1 18.9
+             L14.4 19.6
+             L14 21.5
+             L10 21.5
+             L9.6 19.6
+             L7.9 18.9
+             L6.2 20
+             L4 17.8
+             L5.1 16.1
+             L4.4 14.4
+             L2.5 14
+             L2.5 10
+             L4.4 9.6
+             L5.1 7.9
+             L4 6.2
+             L6.2 4
+             L7.9 5.1
+             L9.6 4.4
+             L10 2.5 Z" />
+
+    <circle cx="12" cy="12" r="3.2" />
+
+</svg>
+</button>
+
+</header>
+
+        <!-- Weekly date selector -->
+        
+<!-- Weekly date selector -->
+<section class="week-selector">
+
+   <div class="calendar-heading">
+
+    <div class="date-picker-wrapper">
+
+        <button id="date-picker-button" type="button">
+            📅 Choose date
+        </button>
+
+        <div id="custom-calendar" class="custom-calendar hidden">
+
+            <div class="calendar-header">
+                <button id="prev-month" type="button">‹</button>
+
+                <strong id="calendar-month"></strong>
+
+                <button id="next-month" type="button">›</button>
+            </div>
+
+            <div class="calendar-grid" id="calendar-grid"></div>
+
+            <div class="calendar-footer">
+                <span>● Days with entries</span>
+
+                <button id="today-button" type="button">
+                    Today
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="current-month"></div>
+
+    <button id="return-today-button" type="button">
+        Today
+    </button>
+
+</div>
+
+    <div id="week-dates"></div>
+
+</section>
+
+
+<!-- Daily calorie summary -->
+<section class="calorie-summary">
+
+    <div class="summary-heading">
+        <h2>Daily Calories</h2>
+    </div>
+
+    <div class="calorie-progress-text">
+        <div>
+            <strong id="consumed-calories">0</strong>
+            <span id="calorie-target-display">/ 2000 kcal</span>
+        </div>
+
+        <span id="remaining-calories">2000 kcal remaining</span>
+    </div>
+
+    <div class="progress-bar-background">
+        <div id="calorie-progress-bar"></div>
+    </div>
+
+    <p id="calorie-progress-percentage">0% of daily target</p>
+
+</section>
+
+<!-- Settings panel -->
+<div id="settings-panel" class="settings-panel hidden">
+
+    <div class="settings-header">
+        <h2>Settings</h2>
+
+        <button id="close-settings" type="button">
+            ×
+        </button>
+    </div>
+
+    <label for="calorie-target-input">
+        Daily calorie target
+    </label>
+
+    <input
+        type="number"
+        id="calorie-target-input"
+        min="1"
+        placeholder="Enter daily target"
+    >
+
+    
+<div class="settings-option">
+    <label for="theme-toggle">Appearance</label>
+
+    <div class="theme-control">
+        <span id="theme-icon">🌙</span>
+
+        <button id="theme-toggle" class="theme-switch" type="button" aria-label="Switch to light mode">
+            <span class="theme-switch-slider"></span>
+        </button>
+
+        <span>Dark / Light</span>
+    </div>
+</div>
+
+
+    <button id="save-settings" type="button">
+        Save settings
+    </button>
+
+</div>
+
+
+
+        <!-- Meal sections -->
+        <main id="meal-sections">
+
+            <section class="meal" data-meal="Breakfast">
+                <div class="meal-header">
+                    <h2>Breakfast (<span class="meal-calories">0</span> kcal)</h2>
+                </div>
+                <div class="food-list"></div>
+                <button class="add-food">+ Add food</button>
+            </section>
+
+            <section class="meal" data-meal="Lunch">
+                <div class="meal-header">
+                    <h2>Lunch (<span class="meal-calories">0</span> kcal)</h2>
+                </div>
+                <div class="food-list"></div>
+                <button class="add-food">+ Add food</button>
+            </section>
+
+            <section class="meal" data-meal="Dinner">
+                <div class="meal-header">
+                    <h2>Dinner (<span class="meal-calories">0</span> kcal)</h2>
+                </div>
+                <div class="food-list"></div>
+                <button class="add-food">+ Add food</button>
+            </section>
+
+            <section class="meal" data-meal="Snacks">
+                <div class="meal-header">
+                    <h2>Snacks (<span class="meal-calories">0</span> kcal)</h2>
+                </div>
+                <div class="food-list"></div>
+                <button class="add-food">+ Add food</button>
+            </section>
+
+        </main>
+
+        <!-- Free text entry -->
+        <section class="quick-entry">
+            <h2>Quick Food Entry</h2>
+            <p>
+                Be specific when describing your food.
+                Include the meal, food name and quantity or weight.
+            </p>
+
+            <div class="quick-entry-container">
+                <textarea
+                    id="quick-entry"
+                    placeholder="Example: Lunch - 150g chicken breast, 100g rice and 50g broccoli..."
+                ></textarea>
+
+                <button id="quick-entry-button" type="button">
+                    Enter
+                </button>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
