@@ -190,15 +190,12 @@ removeButton.addEventListener("click", () => {
         mealSection.querySelector(".meal-calories").textContent =
             mealTotal.toLocaleString("en-GB");
 
-        dailyTotal += mealTotal;
+               dailyTotal += mealTotal;
     });
 
-
+    // Refresh daily calorie summary
+    updateTotals();
 }
-
-// Refresh daily calorie summary
-updateTotals();
-
 
 // Add food button listeners
 document.querySelectorAll(".add-food").forEach(button => {
