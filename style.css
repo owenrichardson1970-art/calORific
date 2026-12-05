@@ -889,20 +889,17 @@ body.light-mode #settings-button:hover {
 @media (max-width: 480px) {
 
     .custom-calendar {
-    outline: 4px solid red !important;
-}
-
-    .custom-calendar {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    right: auto;
-    transform: translate(-50%, -50%);
-    width: calc(100vw - 32px);
-    max-width: 340px;
-    box-sizing: border-box;
-    padding: 15px;
-}
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        right: auto;
+        transform: translate(-50%, -50%);
+        width: calc(100vw - 32px);
+        max-width: 340px;
+        box-sizing: border-box;
+        padding: 15px;
+        outline: 4px solid red;
+    }
 
     .calendar-day {
         min-height: 38px;
