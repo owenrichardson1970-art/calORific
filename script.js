@@ -107,6 +107,29 @@ function addFood(mealName) {
     meal.querySelector(".food-name:last-of-type")?.focus();
 }
 
+
+// Add a food selected from the food database
+function addDatabaseFood(mealName, foodName, calories) {
+    const key = getDateKey(selectedDate);
+
+    if (!dailyEntries[key]) {
+        dailyEntries[key] = {};
+    }
+
+    if (!dailyEntries[key][mealName]) {
+        dailyEntries[key][mealName] = [];
+    }
+
+    dailyEntries[key][mealName].push({
+        name: foodName,
+        calories: Math.round(calories)
+    });
+
+    saveDailyEntries();
+    renderMeals();
+}
+
+
 // Render all meal sections
 function renderMeals() {
     const key = getDateKey(selectedDate);
@@ -196,16 +219,6 @@ removeButton.addEventListener("click", () => {
     // Refresh daily calorie summary
     updateTotals();
 }
-
-// Add food button listeners
-document.querySelectorAll(".add-food").forEach(button => {
-    button.addEventListener("click", () => {
-        const mealName = button.closest(".meal").dataset.meal;
-
-        addFood(mealName);
-    });
-});
-
 
 // Initialise the application
 renderWeek();
