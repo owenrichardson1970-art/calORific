@@ -221,6 +221,40 @@
 
         </main>
 
+
+<!-- Food database search -->
+<section id="food-search-modal" class="food-search-modal hidden">
+
+    <div class="food-search-content">
+
+        <div class="food-search-header">
+            <h2>Add food</h2>
+            <button id="close-food-search" type="button">&times;</button>
+        </div>
+
+        <p id="food-search-meal">Adding to: Dinner</p>
+
+        <div class="food-search-input">
+            <input
+                type="text"
+                id="food-search-input"
+                placeholder="Search for a food or product..."
+            >
+
+            <button id="food-search-button" type="button">
+                Search
+            </button>
+        </div>
+
+        <div id="food-search-results">
+            <p>Search for a food to get started.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
         <!-- Free text entry -->
         <section class="quick-entry">
             <h2>Quick Food Entry</h2>
@@ -244,6 +278,7 @@
     </div>
 
     <script src="script.js"></script>
+    <script src="food-database.js"></script>
 
 </body>
 </html>
