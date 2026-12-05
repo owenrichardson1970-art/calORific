@@ -889,6 +889,10 @@ body.light-mode #settings-button:hover {
 @media (max-width: 480px) {
 
     .custom-calendar {
+    outline: 4px solid red !important;
+}
+
+    .custom-calendar {
     position: fixed;
     top: 50%;
     left: 50%;
