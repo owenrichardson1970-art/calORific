@@ -884,3 +884,19 @@ body.light-mode #settings-button {
 body.light-mode #settings-button:hover {
     color: #2563eb;
 }
+
+/* Mobile calendar adjustments */
+@media (max-width: 480px) {
+
+    .custom-calendar {
+        width: calc(100vw - 32px);
+        max-width: 320px;
+        box-sizing: border-box;
+        padding: 12px;
+    }
+
+    .calendar-day {
+        min-height: 38px;
+    }
+
+}
