@@ -934,6 +934,7 @@ body.light-mode #settings-button:hover {
     padding: 22px;
     border-radius: 14px;
     border: 1px solid #333;
+    box-sizing: border-box;
 }
 
 .food-search-header {
@@ -1124,7 +1125,7 @@ body.light-mode #settings-button:hover {
 @media (max-width: 480px) {
     .food-search-content {
         padding: 18px;
-        max-height: 70vh;
+        max-height: 90vh;
         border-radius: 12px;
     }
 }
