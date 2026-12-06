@@ -222,6 +222,7 @@
         </main>
 
 
+
 <!-- Food database search -->
 <section id="food-search-modal" class="food-search-modal hidden">
 
@@ -250,9 +251,53 @@
             <p>Search for a food to get started.</p>
         </div>
 
+        <div class="manual-food-section">
+
+            <div class="manual-food-divider"></div>
+
+            <h3>Prefer to add food manually?</h3>
+
+            <p>Enter the food name and calories yourself.</p>
+
+            <button id="open-manual-food" type="button">
+                + Add your own food
+            </button>
+
+
+<div id="manual-food-form" class="hidden">
+
+    <div>
+        <label for="manual-food-name">Food name</label>
+        <input
+            type="text"
+            id="manual-food-name"
+            placeholder="e.g. Cheese String"
+        >
+    </div>
+
+    <div>
+        <label for="manual-food-calories">Calories</label>
+        <input
+            type="number"
+            id="manual-food-calories"
+            placeholder="e.g. 62"
+            min="0"
+        >
+    </div>
+
+    <button id="add-manual-food" type="button">
+        Add food
+    </button>
+
+</div>
+
+
+        </div>
+
     </div>
 
 </section>
+
 
 
         <!-- Free text entry -->

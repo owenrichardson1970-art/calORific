@@ -8,6 +8,36 @@ const foodSearchResults = document.getElementById("food-search-results");
 
 let selectedMeal = "";
 
+// Manual food entry elements
+const openManualFood = document.getElementById("open-manual-food");
+const manualFoodForm = document.getElementById("manual-food-form");
+const manualFoodName = document.getElementById("manual-food-name");
+const manualFoodCalories = document.getElementById("manual-food-calories");
+const addManualFood = document.getElementById("add-manual-food");
+
+// Open manual food form
+openManualFood.addEventListener("click", () => {
+    manualFoodName.value = "";
+    manualFoodCalories.value = "";
+
+    manualFoodForm.classList.remove("hidden");
+    manualFoodName.focus();
+});
+
+// Add manually entered food to diary
+addManualFood.addEventListener("click", () => {
+    const foodName = manualFoodName.value.trim();
+    const calories = Number(manualFoodCalories.value);
+
+    if (!foodName || manualFoodCalories.value === "" || !Number.isFinite(calories) || calories < 0 || !Number.isInteger(calories)) {
+        alert("Please enter a food name and a valid whole-number calorie value.");
+        return;
+    }
+
+    addDatabaseFood(selectedMeal, foodName, calories);
+
+    foodSearchModal.classList.add("hidden");
+});
 
 // Add food button listeners
 document.querySelectorAll(".add-food").forEach(button => {
@@ -20,6 +50,11 @@ document.querySelectorAll(".add-food").forEach(button => {
         foodSearchInput.value = "";
         document.getElementById("food-search-results").innerHTML =
             "<p>Search for a food to get started.</p>";
+
+        // Reset manual food entry
+        manualFoodName.value = "";
+        manualFoodCalories.value = "";
+        manualFoodForm.classList.add("hidden");
 
         foodSearchModal.classList.remove("hidden");
 
@@ -66,9 +101,72 @@ const data = await response.json();
 
         foodSearchResults.replaceChildren();
 
-        const products = (data.products || []).filter(product =>
-            product.product_name
-        );
+        
+// Filter products and calculate relevance scores
+const searchWords = searchTerm.toLowerCase().split(/\s+/).filter(Boolean);
+
+const uniqueProducts = new Map();
+
+(data.products || [])
+    .filter(product => product.product_name)
+    .forEach(product => {
+        const name = product.product_name.toLowerCase().trim();
+        const brand = (product.brands || "").toLowerCase().trim();
+
+        let score = 0;
+
+        // Exact product name match
+        if (name === searchTerm.toLowerCase()) {
+            score += 100;
+        }
+        // Product name starts with search term
+        else if (name.startsWith(searchTerm.toLowerCase())) {
+            score += 80;
+        }
+        // Product name contains every search word
+        else if (searchWords.every(word => name.includes(word))) {
+            score += 60;
+        }
+        // Partial product name match
+        else if (searchWords.some(word => name.includes(word))) {
+            score += 30;
+        }
+
+        // Brand matching
+        if (brand.includes(searchTerm.toLowerCase())) {
+            score += 20;
+        }
+
+        // Ignore products with no relevant name or brand match
+        if (score === 0) {
+             return;
+        }
+
+        // Slight preference for products with calorie information
+        const kcal = product.nutriments?.["energy-kcal_100g"];
+
+        if (kcal != null && Number.isFinite(Number(kcal))) {
+            score += 5;
+        }
+
+        // Remove duplicate products with the same name and brand
+        const productKey = `${name}|${brand}`;
+
+        const existingProduct = uniqueProducts.get(productKey);
+
+        if (!existingProduct || score > existingProduct.score) {
+            uniqueProducts.set(productKey, {
+                product,
+                score
+            });
+        }
+    });
+
+// Sort products from most relevant to least relevant
+const products = Array.from(uniqueProducts.values())
+    .sort((a, b) => b.score - a.score)
+    .map(item => item.product);
+
 
         if (products.length === 0) {
             foodSearchResults.textContent = "No matching products found. Try another search.";

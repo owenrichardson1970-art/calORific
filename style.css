@@ -1129,3 +1129,99 @@ body.light-mode #settings-button:hover {
         border-radius: 12px;
     }
 }
+
+
+/* Manual food entry section */
+
+.manual-food-section {
+    margin-top: 22px;
+}
+
+.manual-food-divider {
+    height: 1px;
+    background: #3a3a3a;
+    margin-bottom: 20px;
+}
+
+.manual-food-section h3 {
+    font-size: 15px;
+    margin: 0 0 6px;
+}
+
+.manual-food-section p {
+    color: #aaa;
+    font-size: 13px;
+    margin: 0 0 14px;
+}
+
+#open-manual-food {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #2878d0;
+    border-radius: 9px;
+    background: rgba(40, 120, 208, 0.12);
+    color: #55a5ff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#open-manual-food:hover {
+    background: rgba(40, 120, 208, 0.22);
+}
+
+
+/* Manual food entry form */
+
+#manual-food-form {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#manual-food-form.hidden {
+    display: none;
+}
+
+#manual-food-form label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#manual-food-form input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid #444;
+    border-radius: 9px;
+    background: #292929;
+    color: white;
+    font-size: 16px;
+}
+
+#manual-food-form input:focus {
+    outline: none;
+    border-color: #2878d0;
+}
+
+#add-manual-food {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: #2878d0;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#add-manual-food:hover {
+    background: #3689e5;
+}
+
