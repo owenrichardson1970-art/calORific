@@ -67,16 +67,75 @@ closeFoodSearch.addEventListener("click", () => {
     foodSearchModal.classList.add("hidden");
 });
 
+// Combine the original and generated food databases
+const allFoodDatabase = [
+    ...foodDatabase,
+    ...generatedFoodDatabase
+];
+
+// Search internal food database
+function searchInternalFoodDatabase(searchTerm) {
+    const normalisedSearch = searchTerm.toLowerCase().trim();
+
+    return allFoodDatabase.filter(food => {
+        const searchableNames = [
+            food.name,
+            ...food.aliases
+        ].map(name => name.toLowerCase());
+
+        return searchableNames.some(name =>
+            name.includes(normalisedSearch)
+        );
+    });
+}
+
 // Search Open Food Facts
 async function searchOpenFoodFacts() {
-    const searchTerm = foodSearchInput.value.trim();
+const searchTerm = foodSearchInput.value.trim();
+foodSearchResults.replaceChildren();
 
-    if (!searchTerm) {
-        foodSearchResults.textContent = "Please enter a food to search for.";
-        return;
-    }
+if (!searchTerm) {
+    foodSearchResults.textContent = "Please enter a food to search for.";
+    return;
+}
 
-    foodSearchResults.textContent = "Searching...";
+// Search internal database first
+const internalResults = searchInternalFoodDatabase(searchTerm);
+
+internalResults.forEach(food => {
+    const result = document.createElement("div");
+    result.classList.add("food-result");
+    result.style.cursor = "pointer";
+
+    const name = document.createElement("strong");
+    name.textContent = food.name;
+
+    const category = document.createElement("p");
+    category.textContent = food.category;
+
+    const calories = document.createElement("p");
+    calories.textContent = `${food.caloriesPer100g} kcal per 100g`;
+
+    const serving = document.createElement("p");
+    serving.textContent = `Serving: ${food.serving.name}`;
+
+    result.append(name, category, calories, serving);
+
+    result.addEventListener("click", () => {
+        showFoodQuantityCalculator(
+            food.name,
+            food.caloriesPer100g,
+            food.serving
+        );
+    });
+
+    foodSearchResults.appendChild(result);
+});
+
+
+const loadingMessage = document.createElement("p");
+loadingMessage.textContent = "Searching branded products...";
+foodSearchResults.appendChild(loadingMessage);
 
     try {
         const url = `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(searchTerm)}&search_simple=1&action=process&json=1&page_size=10&fields=product_name,brands,nutriments,code`;
@@ -98,10 +157,8 @@ for (let attempt = 1; attempt <= 2; attempt++) {
 }
 
 const data = await response.json();
+loadingMessage.remove();
 
-        foodSearchResults.replaceChildren();
-
-        
 // Filter products and calculate relevance scores
 const searchWords = searchTerm.toLowerCase().split(/\s+/).filter(Boolean);
 
@@ -168,10 +225,12 @@ const products = Array.from(uniqueProducts.values())
     .map(item => item.product);
 
 
-        if (products.length === 0) {
-            foodSearchResults.textContent = "No matching products found. Try another search.";
-            return;
-        }
+if (products.length === 0) {
+    const noResults = document.createElement("p");
+    noResults.textContent = "No matching branded products found.";
+    foodSearchResults.appendChild(noResults);
+    return;
+}
 
         
 
@@ -288,11 +347,100 @@ calculatedCalories.append(calculationLabel, calculationValue);
 
 
     } catch (error) {
-        foodSearchResults.textContent =
-            "Sorry, something went wrong. Please try again.";
-        console.error("Food search error:", error);
+    loadingMessage.remove();
+
+    const errorMessage = document.createElement("p");
+    errorMessage.textContent = "Branded product search is temporarily unavailable.";
+
+    foodSearchResults.appendChild(errorMessage);
+
+    console.error("Food search error:", error);
     }
 }
 
 // Search button click
 foodSearchButton.addEventListener("click", searchOpenFoodFacts);
+
+
+function showFoodQuantityCalculator(foodName, caloriesPer100g, serving = null) {
+    foodSearchResults.replaceChildren();
+
+    const selectedName = document.createElement("h3");
+    selectedName.textContent = foodName;
+
+    const calorieInfo = document.createElement("p");
+    calorieInfo.textContent = `${caloriesPer100g} kcal per 100g`;
+
+    const quantityLabel = document.createElement("label");
+    quantityLabel.textContent = serving
+        ? `Quantity (${serving.name})`
+        : "Quantity (grams)";
+
+    const quantityWrapper = document.createElement("div");
+    quantityWrapper.classList.add("quantity-wrapper");
+
+    const quantityInput = document.createElement("input");
+    quantityInput.type = "number";
+    quantityInput.min = "1";
+    quantityInput.step = "1";
+    quantityInput.placeholder = serving
+        ? `e.g. 2`
+        : "e.g. 150";
+
+    const quantityUnit = document.createElement("span");
+    quantityUnit.textContent = serving ? "units" : "g";
+
+    quantityWrapper.append(quantityInput, quantityUnit);
+
+    const calculatedCalories = document.createElement("div");
+    calculatedCalories.classList.add("calorie-calculation");
+
+    const calculationLabel = document.createElement("span");
+    calculationLabel.textContent = "Calculated calories";
+
+    const calculationValue = document.createElement("strong");
+    calculationValue.textContent = "—";
+
+    calculatedCalories.append(calculationLabel, calculationValue);
+
+    const addButton = document.createElement("button");
+    addButton.type = "button";
+    addButton.textContent = "Add to diary";
+    addButton.disabled = true;
+
+    quantityInput.addEventListener("input", () => {
+        const quantity = Number(quantityInput.value);
+
+        if (!Number.isFinite(quantity) || quantity <= 0) {
+            calculationValue.textContent = "—";
+            addButton.disabled = true;
+            return;
+        }
+
+        const grams = serving
+            ? quantity * serving.weight
+            : quantity;
+
+        const totalCalories = Math.round(
+            (Number(caloriesPer100g) / 100) * grams
+        );
+
+        calculationValue.textContent = `${totalCalories} kcal`;
+        addButton.disabled = false;
+
+        addButton.onclick = () => {
+            addDatabaseFood(selectedMeal, foodName, totalCalories);
+            foodSearchModal.classList.add("hidden");
+        };
+    });
+
+    foodSearchResults.append(
+        selectedName,
+        calorieInfo,
+        quantityLabel,
+        quantityWrapper,
+        calculatedCalories,
+        addButton
+    );
+}
+
